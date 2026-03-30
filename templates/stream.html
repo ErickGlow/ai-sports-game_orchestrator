@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ stream.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="{{ url_for('home') }}">← Back to main page</a>
+
+    <section class="stream-hero">
+      <div class="stream-cover" style="background-image:url('{{ stream.cover }}')"></div>
+      <div class="stream-info">
+        <div class="pill-row">
+          <span class="pill">{{ stream.sport }}</span>
+          <span class="pill soft">{{ stream.event_type }}</span>
+        </div>
+        <h1>{{ stream.title }}</h1>
+        <p>
+          Demo mechanic: imagine this is a live stream. The player must predict
+          the second when the next key event happens.
+        </p>
+
+        <div class="timer-box">
+          <div class="timer-label">Simulation timer</div>
+          <div id="timer" class="timer">00</div>
+          <div class="tiny">This is a lightweight front-end timer for MVP demo purposes.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="panel">
+        <h2>Submit prediction</h2>
+        <form method="post" action="{{ url_for('submit_prediction') }}" class="form">
+          <input type="hidden" name="stream_id" value="{{ stream.id }}">
+          <label>Nickname</label>
+          <input type="text" name="username" placeholder="Enter your name" required>
+          <label>Second of the event</label>
+          <input type="number" name="guess" min="0" max="{{ stream.duration }}" placeholder="For example: 42" required>
+          <button type="submit">Submit prediction</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>How scoring works</h2>
+        <table class="score-table">
+          <tr><th>Distance from actual event</th><th>Points</th></tr>
+          <tr><td>Exact second</td><td>100</td></tr>
+          <tr><td>Within 2 sec</td><td>70</td></tr>
+          <tr><td>Within 5 sec</td><td>40</td></tr>
+          <tr><td>Within 10 sec</td><td>15</td></tr>
+          <tr><td>More than 10 sec</td><td>0</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let t = 0;
+    const maxTime = {{ stream.duration }};
+    const timerEl = document.getElementById("timer");
+    setInterval(() => {
+      t = (t + 1) % (maxTime + 1);
+      timerEl.textContent = String(t).padStart(2, "0");
+    }, 1000);
+  </script>
+</body>
+</html>

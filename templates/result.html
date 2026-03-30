@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prediction result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="page narrow">
+    <section class="panel result-panel">
+      <p class="eyebrow">Prediction submitted</p>
+      <h1>{{ username }}, your result is ready</h1>
+      <div class="result-grid">
+        <div class="result-card">
+          <span>Your guess</span>
+          <strong>{{ guess }} sec</strong>
+        </div>
+        <div class="result-card">
+          <span>Closest real event</span>
+          <strong>{{ closest }} sec</strong>
+        </div>
+        <div class="result-card accent">
+          <span>Points earned</span>
+          <strong>{{ points }}</strong>
+        </div>
+      </div>
+      <div class="button-row">
+        <a class="button" href="{{ url_for('stream_page', stream_id=stream.id) }}">Try again</a>
+        <a class="button ghost-link" href="{{ url_for('home') }}">Go to leaderboard</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Sports Prediction Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">AI-first MVP</p>
+        <h1>Guess the exact moment of the event</h1>
+        <p class="sub">
+          Users watch sports or esports streams, predict the second of a key event,
+          earn points, and climb the leaderboard.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Live prototypes</h2>
+        <p>Simple working demo focused on product logic: stream → prediction → score → leaderboard.</p>
+      </div>
+
+      <div class="cards">
+        {% for stream in streams %}
+        <a class="card" href="{{ url_for('stream_page', stream_id=stream.id) }}">
+          <div class="card-image" style="background-image:url('{{ stream.cover }}')"></div>
+          <div class="card-body">
+            <div class="pill-row">
+              <span class="pill">{{ stream.sport }}</span>
+              <span class="pill soft">{{ stream.event_type }}</span>
+            </div>
+            <h3>{{ stream.title }}</h3>
+            <p>Users try to predict the second of the next {{ stream.event_type|lower }} event.</p>
+            <span class="cta">Open stream →</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="panel">
+        <h2>Leaderboard</h2>
+        <div id="leaderboard">
+          {% if leaderboard %}
+            <ol class="leaderboard">
+              {% for user, score in leaderboard %}
+              <li><span>{{ user }}</span><strong>{{ score }} pts</strong></li>
+              {% endfor %}
+            </ol>
+          {% else %}
+            <p>No predictions yet.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Notes</h2>
+        <ul class="notes">
+          <li>Fast Flask MVP intentionally built around core game mechanic.</li>
+          <li>Scoring is based on distance between user guess and actual event second.</li>
+          <li>Can be extended with real streams, AI event detection, WebSockets, and auth.</li>
+        </ul>
+
+        <form method="post" action="{{ url_for('reset_data') }}">
+          <button class="ghost" type="submit">Reset demo data</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
